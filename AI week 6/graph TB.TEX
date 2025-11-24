@@ -1,0 +1,99 @@
+graph TB
+    subgraph "Field Layer - IoT Sensors"
+        A1[Soil Moisture Sensor<br/>15 min intervals]
+        A2[Soil Temperature Sensor<br/>15 min intervals]
+        A3[Soil pH Sensor<br/>1 hour intervals]
+        A4[NPK Sensor<br/>6 hour intervals]
+        B1[Weather Station<br/>Temp, Humidity<br/>10 min intervals]
+        B2[Rain Gauge<br/>Real-time]
+        B3[Solar Radiation<br/>15 min intervals]
+        B4[Wind Sensor<br/>5 min intervals]
+        C1[Plant Health Camera<br/>NDVI Daily]
+        C2[Leaf Wetness Sensor<br/>10 min intervals]
+        D1[Water Flow Meter<br/>Real-time]
+    end
+    
+    subgraph "Edge Layer - Local Processing"
+        E1[Edge Gateway<br/>Raspberry Pi 4]
+        E2[Data Buffer<br/>Local Storage]
+        E3[Edge AI Model<br/>Real-time Inference]
+        E4[Alert System]
+    end
+    
+    subgraph "Communication Layer"
+        F1[LoRaWAN/<br/>WiFi/<br/>4G/5G]
+    end
+    
+    subgraph "Cloud Layer - Central Intelligence"
+        G1[IoT Data Lake<br/>Time-series DB]
+        G2[Data Preprocessing<br/>Cleaning & Validation]
+        G3[Feature Engineering<br/>Aggregation & Derivation]
+        G4[AI/ML Models<br/>Random Forest<br/>Gradient Boosting<br/>Deep Neural Networks]
+        G5[Model Training<br/>& Optimization]
+        G6[Historical Analytics<br/>Trend Analysis]
+    end
+    
+    subgraph "Application Layer"
+        H1[Web Dashboard<br/>Real-time Monitoring]
+        H2[Mobile App<br/>Farmer Interface]
+        H3[Alerts & Notifications<br/>SMS/Email/Push]
+        H4[Reports & Insights<br/>Yield Predictions]
+        H5[Irrigation Controller<br/>Automated Actuation]
+    end
+    
+    subgraph "Feedback Loop"
+        I1[Actual Yield Data<br/>Ground Truth]
+        I2[Model Retraining<br/>Continuous Learning]
+    end
+    
+    %% Sensor to Edge connections
+    A1 & A2 & A3 & A4 --> E1
+    B1 & B2 & B3 & B4 --> E1
+    C1 & C2 --> E1
+    D1 --> E1
+    
+    %% Edge processing
+    E1 --> E2
+    E2 --> E3
+    E3 --> E4
+    
+    %% Edge to Cloud
+    E1 --> F1
+    F1 --> G1
+    
+    %% Cloud pipeline
+    G1 --> G2
+    G2 --> G3
+    G3 --> G4
+    G4 --> H4
+    G4 --> G5
+    G5 --> G4
+    G1 --> G6
+    G6 --> H4
+    
+    %% Edge alerts
+    E4 -.Critical Alerts.-> H3
+    
+    %% Cloud to Applications
+    G1 --> H1
+    G4 --> H1
+    G4 --> H2
+    G4 --> H5
+    
+    %% Feedback
+    I1 --> I2
+    I2 --> G5
+    H5 -.Control Signals.-> D1
+    
+    %% Styling
+    classDef sensorClass fill:#90EE90,stroke:#228B22,stroke-width:2px,color:#000
+    classDef edgeClass fill:#87CEEB,stroke:#4169E1,stroke-width:2px,color:#000
+    classDef cloudClass fill:#FFD700,stroke:#FF8C00,stroke-width:2px,color:#000
+    classDef appClass fill:#FFB6C1,stroke:#FF1493,stroke-width:2px,color:#000
+    classDef feedbackClass fill:#DDA0DD,stroke:#8B008B,stroke-width:2px,color:#000
+    
+    class A1,A2,A3,A4,B1,B2,B3,B4,C1,C2,D1 sensorClass
+    class E1,E2,E3,E4 edgeClass
+    class G1,G2,G3,G4,G5,G6 cloudClass
+    class H1,H2,H3,H4,H5 appClass
+    class I1,I2 feedbackClass
